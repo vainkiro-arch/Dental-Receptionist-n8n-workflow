@@ -1,0 +1,108 @@
+{
+  "name": "Tool - Check Availability",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "afterTime"
+            },
+            {
+              "name": "beforeTime"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f41f0e2d-ba3c-4f57-b131-19c7471bfd84",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "56849e4a109507059dea5b69e0edb3ac29942d390eb072c195119e5c46718596@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Dental_Ai_Calendar"
+        },
+        "timeMin": "={{ $json.afterTime }}",
+        "timeMax": "={{ $json.beforeTime }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f1021ed7-a35b-4ad2-8060-4983f9cba2be",
+      "name": "Get many events",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "rhGHnKQKGPHo6pOG",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst validEvents = items.filter(i => i.json && i.json.start && i.json.start.dateTime);\n\nif (validEvents.length === 0) {\n  return [{ json: { message: \"The entire day is available.\" } }];\n} else {\n  return [{ json: { message: \"Busy: \" + validEvents.map(i => i.json.start.dateTime + \" to \" + i.json.end.dateTime).join(\", \") } }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "6979c443-91f2-4912-9384-bec58f2eb3b4",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get many events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "e0b7da8a-b4a5-4ef2-8c7a-0d503bce6f53",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "88b875206cc6e9801ac291f9f89938f62653fd4140af09285f9e5a4c5062539f"
+  },
+  "nodeGroups": [],
+  "id": "OYsSjjlDuVjZv2sP",
+  "tags": []
+}

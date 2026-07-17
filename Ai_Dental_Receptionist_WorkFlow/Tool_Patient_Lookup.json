@@ -1,0 +1,118 @@
+{
+  "name": "Tool_Patient_Lookup",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "email"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "65cc7c63-dd90-44e7-bed3-a0060036a0c1",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1szmP_EPDhjI_MvVnpgPgGd0hOb17PqBgZXvxc0lzcfg",
+          "mode": "list",
+          "cachedResultName": "Patients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1szmP_EPDhjI_MvVnpgPgGd0hOb17PqBgZXvxc0lzcfg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Patients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1szmP_EPDhjI_MvVnpgPgGd0hOb17PqBgZXvxc0lzcfg/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "bd4da695-fa5b-4a05-af5c-7b5d288ae6a2",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SkZ9NY6mpLQnTiH8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst found = items.length > 0 && items[0].json.Email;\nif (found) {\n  return [{ json: { message: `Existing patient: ${items[0].json.Name}. Welcome back.` } }];\n} else {\n  return [{ json: { message: \"This is a new patient, they don't exist in the CRM.\" } }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "8843be08-0899-4eb3-814f-8cae92ffbda0",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "f4ae8c68-2813-43c0-9ac7-15a980828b4d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "88b875206cc6e9801ac291f9f89938f62653fd4140af09285f9e5a4c5062539f"
+  },
+  "nodeGroups": [],
+  "id": "MPmxNta0v5eehXtu",
+  "tags": []
+}

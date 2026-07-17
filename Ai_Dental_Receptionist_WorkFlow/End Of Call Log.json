@@ -1,0 +1,216 @@
+{
+  "name": "End Of Call Log",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ae1e6165-38e9-43d2-b491-84eb7faa6ade",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b6f1856c-1d0d-47d3-97b5-b50012118fd2",
+      "name": "Webhook",
+      "webhookId": "ae1e6165-38e9-43d2-b491-84eb7faa6ade"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1CpK6m7vVdzwRYBFcYgCiDA2xorxgrnjcl4d9VoexA7s",
+          "mode": "list",
+          "cachedResultName": "Call Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CpK6m7vVdzwRYBFcYgCiDA2xorxgrnjcl4d9VoexA7s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Call_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CpK6m7vVdzwRYBFcYgCiDA2xorxgrnjcl4d9VoexA7s/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now }}",
+            "Name": "={{ $json.body.message.analysis.structuredData.name }}",
+            "Phone_number": "={{ $json.body.message.analysis.structuredData.phone_number }}",
+            "Service_Requested": "={{ $json.body.message.analysis.structuredData.Service_Requested }}",
+            "Appointment_Date": "={{ $json.body.message.analysis.structuredData.Appointment_Date }}",
+            "Appointment_Time": "={{ $json.body.message.analysis.structuredData.Appointment_time }}",
+            "Email": "={{ $json.body.message.analysis.structuredData.Email }}",
+            "Notes": "={{ $json.body.message.analysis.structuredData.Notes }}",
+            "intent_of_call": "={{ $json.body.message.analysis.structuredData.intent_of_call }}",
+            "interest_level": "={{ $json.body.message.analysis.structuredData.interest_level }}",
+            "Callback_trigger": "={{ $json.body.message.analysis.structuredData.callback_trigger }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone_number",
+              "displayName": "Phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service_Requested",
+              "displayName": "Service_Requested",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Appointment_Date",
+              "displayName": "Appointment_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Appointment_Time",
+              "displayName": "Appointment_Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "intent_of_call",
+              "displayName": "intent_of_call",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "interest_level",
+              "displayName": "interest_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Callback_trigger",
+              "displayName": "Callback_trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "819dfab0-edd4-4433-a24e-70c341210e51",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SkZ9NY6mpLQnTiH8",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "bcb26b86-faa5-4de1-911a-319012bf095f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "88b875206cc6e9801ac291f9f89938f62653fd4140af09285f9e5a4c5062539f"
+  },
+  "nodeGroups": [],
+  "id": "WC4hyIflNs7qXrrd",
+  "tags": []
+}
